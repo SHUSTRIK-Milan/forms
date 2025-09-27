@@ -1,0 +1,32 @@
+version: "3.9"
+
+services:
+  # PostgreSQL
+  db:
+    image: postgres:17
+    container_name: forms_db
+    restart: always
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # Forms
+  web:
+    build: .
+    container_name: forms_app
+    restart: always
+    depends_on:
+      - db
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    command: uvicorn src.main:app --host 0.0.0.0 --port 8000
+
+volumes:
+  postgres_data:
