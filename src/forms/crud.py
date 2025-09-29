@@ -122,7 +122,7 @@ async def delete_form(form_id: int, session: Session):
     session.delete(delete_form)
     session.commit()
 
-async def submit_form(response: schemas.ResponseCreate, owner_id: int, session):
+async def create_response(response: schemas.ResponseCreate, owner_id: int, session):
     new_response = models.Response(
         form_id=response.form_id,
         user_id=owner_id,

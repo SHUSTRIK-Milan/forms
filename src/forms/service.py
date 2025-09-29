@@ -90,9 +90,9 @@ async def delete_form(form_id: int, owner_id: int, session: Session):
     await crud.delete_form(form_id, session)
     return {"status": "ok"}
 
-async def submit_form(response: schemas.ResponseCreate, owner_id: int, session: Session):
+async def create_response(response: schemas.ResponseCreate, owner_id: int, session: Session):
     try:
-        new_response = await crud.submit_form(response, owner_id, session)
+        new_response = await crud.create_response(response, owner_id, session)
         return {"status": "ok", "response_id": new_response.id}
     except Exception as e:
         raise HTTPException(e.args[0], e.args[1])

@@ -64,9 +64,9 @@ async def update_form(
     return await service.update_form(form_id, form, current_user.id, session)
 
 @router.post("/forms/{form_id}", status_code=status.HTTP_201_CREATED, tags=["forms"])
-async def submit_form(
+async def create_response(
     response: schemas.ResponseCreate,
     session: Session = Depends(get_session),
     current_user: models.User = Depends(get_current_user)
 ):
-    return await service.submit_form(response, current_user.id, session)
+    return await service.create_response(response, current_user.id, session)
