@@ -68,6 +68,10 @@ async def create_form(form: schemas.FormCreate, owner_id: int, session: Session)
     session.commit()
     return new_form
 
+async def read_form(form_id: int, session: Session):
+    form = session.get(models.Form, form_id)
+    return form
+
 async def read_me_forms(owner_id: int, session: Session):
     forms = session.exec(select(models.Form).where(models.Form.owner_id == owner_id)).all()
     return forms

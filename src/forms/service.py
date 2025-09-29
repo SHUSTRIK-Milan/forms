@@ -91,6 +91,9 @@ async def delete_form(form_id: int, owner_id: int, session: Session):
     return {"status": "ok"}
 
 async def create_response(response: schemas.ResponseCreate, owner_id: int, session: Session):
+    response_form = await crud.read_form(response.form_id, session)
+    if not response_form:
+        raise HTTPException(404, "Form not found")
     try:
         new_response = await crud.create_response(response, owner_id, session)
         return {"status": "ok", "response_id": new_response.id}
